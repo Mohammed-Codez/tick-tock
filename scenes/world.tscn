@@ -1,6 +1,12 @@
 [gd_scene format=3 uid="uid://smqbndmb27nb"]
 
-[ext_resource type="PackedScene" uid="uid://dmpdthq3v1tub" path="res://models/tnt.blend" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://chreqve0kq8dd" path="res://scenes/tnt.tscn" id="1_nnsk1"]
+[ext_resource type="Script" uid="uid://xa4diyhwlj53" path="res://scenes/camera.gd" id="2_rwgxs"]
+
+[sub_resource type="Environment" id="Environment_lejj5"]
+background_mode = 1
+background_color = Color(0.5513383, 0.84148496, 0.99999994, 1)
+ssao_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lejj5"]
 size = Vector3(10, 1, 10)
@@ -12,15 +18,26 @@ albedo_color = Color(9.62615e-08, 0.550252, 0.4761294, 1)
 material = SubResource("StandardMaterial3D_nnsk1")
 size = Vector2(10, 10)
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_38nrj"]
-height = 0.2
-radius = 0.06
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lejj5"]
+billboard_mode = 2
 
-[sub_resource type="Environment" id="Environment_lejj5"]
-background_mode = 1
-background_color = Color(0.5513383, 0.84148496, 0.99999994, 1)
+[sub_resource type="PlaneMesh" id="PlaneMesh_nnsk1"]
+material = SubResource("StandardMaterial3D_lejj5")
+size = Vector2(0.15, 0.15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_38nrj"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_38nrj"]
+size = Vector3(0.5, 0.5, 0.5)
 
 [node name="World" type="Node3D" unique_id=1609340009]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1767374628]
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2142843590]
+environment = SubResource("Environment_lejj5")
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=1725005184]
 
@@ -31,17 +48,22 @@ shape = SubResource("BoxShape3D_lejj5")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1808304009]
 mesh = SubResource("PlaneMesh_lejj5")
 
-[node name="TNT" type="RigidBody3D" parent="." unique_id=83844412]
+[node name="TNT" parent="." unique_id=1906845269 instance=ExtResource("1_nnsk1")]
+linear_velocity = Vector3(2, 0, 0)
 
-[node name="tnt" parent="TNT" unique_id=1612114143 instance=ExtResource("1_nnsk1")]
+[node name="Camera" type="Camera3D" parent="." unique_id=518114383]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0.892, 1)
+script = ExtResource("2_rwgxs")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="TNT" unique_id=1390239797]
-shape = SubResource("CylinderShape3D_38nrj")
+[node name="Marker" type="MeshInstance3D" parent="." unique_id=719296191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.002206564, 0)
+mesh = SubResource("PlaneMesh_nnsk1")
 
-[node name="Camera3D" type="Camera3D" parent="TNT" unique_id=1472512724]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0.8, 1)
+[node name="Box" type="StaticBody3D" parent="." unique_id=2015455906]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 0.839, 0.25, 0)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1767374628]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Box" unique_id=527216626]
+shape = SubResource("BoxShape3D_38nrj")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2142843590]
-environment = SubResource("Environment_lejj5")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Box" unique_id=458482416]
+mesh = SubResource("BoxMesh_38nrj")

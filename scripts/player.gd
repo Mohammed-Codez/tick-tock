@@ -35,6 +35,7 @@ func _process(delta: float) -> void:
 		var result = space_state.intersect_ray(query)
 		
 		if result:
+			print(result["position"])
 			marker.position = position - (result["position"] - position)
 	else:
 		cam.fov = (75 - cam.fov) * 0.1 + cam.fov

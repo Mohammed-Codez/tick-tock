@@ -3,15 +3,14 @@
 [ext_resource type="PackedScene" uid="uid://chreqve0kq8dd" path="res://scenes/player.tscn" id="1_nnsk1"]
 [ext_resource type="Script" uid="uid://xa4diyhwlj53" path="res://scripts/camera.gd" id="2_rwgxs"]
 [ext_resource type="PackedScene" uid="uid://b823j5yb6h0l6" path="res://scenes/player-ui.tscn" id="3_4wyf3"]
-[ext_resource type="PackedScene" uid="uid://cb0tbngnpbu0l" path="res://scenes/explodable.tscn" id="4_k0juu"]
+[ext_resource type="PackedScene" uid="uid://qdu8mon2q7m4" path="res://scenes/npc.tscn" id="5_71j4m"]
 
 [sub_resource type="Environment" id="Environment_lejj5"]
 background_mode = 1
 background_color = Color(0.5513383, 0.84148496, 0.99999994, 1)
 ssao_enabled = true
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_lejj5"]
-size = Vector3(10, 1, 10)
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_abqhh"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nnsk1"]
 albedo_color = Color(9.62615e-08, 0.550252, 0.4761294, 1)
@@ -20,11 +19,10 @@ albedo_color = Color(9.62615e-08, 0.550252, 0.4761294, 1)
 material = SubResource("StandardMaterial3D_nnsk1")
 size = Vector2(10, 10)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lejj5"]
-billboard_mode = 2
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qhqgy"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_nnsk1"]
-material = SubResource("StandardMaterial3D_lejj5")
+material = SubResource("StandardMaterial3D_qhqgy")
 size = Vector2(0.15, 0.15)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_38nrj"]
@@ -44,8 +42,7 @@ environment = SubResource("Environment_lejj5")
 [node name="Ground" type="StaticBody3D" parent="." unique_id=1725005184]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=878572949]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-shape = SubResource("BoxShape3D_lejj5")
+shape = SubResource("WorldBoundaryShape3D_abqhh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1808304009]
 mesh = SubResource("PlaneMesh_lejj5")
@@ -57,7 +54,6 @@ script = ExtResource("2_rwgxs")
 [node name="Player UI" parent="Camera" unique_id=2039163467 instance=ExtResource("3_4wyf3")]
 
 [node name="Player" parent="." unique_id=1906845269 instance=ExtResource("1_nnsk1")]
-time_left = 3.0
 
 [node name="Marker" type="MeshInstance3D" parent="." unique_id=719296191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.002206564, 0)
@@ -72,5 +68,5 @@ shape = SubResource("BoxShape3D_38nrj")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Box" unique_id=458482416]
 mesh = SubResource("BoxMesh_38nrj")
 
-[node name="Explodable" parent="." unique_id=237319925 instance=ExtResource("4_k0juu")]
-transform = Transform3D(0.9825245, 0.18613322, 0, -0.18613322, 0.9825245, 0, 0, 0, 1, -0.08830556, 0.7040638, -0.018050492)
+[node name="NPC" parent="." unique_id=237319925 instance=ExtResource("5_71j4m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44060832, 0.07097721, 0.09099555)

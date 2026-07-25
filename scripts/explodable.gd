@@ -1,6 +1,6 @@
 extends RigidBody3D
 
-@export var exploded := false
+@export var exploded: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

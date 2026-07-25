@@ -2,15 +2,7 @@
 
 [ext_resource type="Script" uid="uid://lycr1aysrq3l" path="res://scripts/explodable.gd" id="1_afgok"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_38nrj"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_38nrj"]
-
 [node name="Explodable" type="RigidBody3D" unique_id=237319925]
 script = ExtResource("1_afgok")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1808764798]
-shape = SubResource("BoxShape3D_38nrj")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=41631283]
-mesh = SubResource("BoxMesh_38nrj")

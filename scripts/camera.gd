@@ -1,6 +1,7 @@
 extends Camera3D
 
 @onready var player := $"../Player"
+@onready var player_position: Vector3
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -10,4 +11,5 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if player:
-		position += (player.position - position + Vector3(0, 1.6, 2)) * 0.6
+		player_position = player.position
+		position += (player_position - position + Vector3(0, 6, 8)) * 0.6

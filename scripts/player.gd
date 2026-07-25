@@ -1,14 +1,22 @@
 extends RigidBody3D
 
-@onready var ray := $RayCast3D
 @onready var cam = $"../Camera"
 @onready var marker := $"../Marker"
+@onready var timer: Timer = $Timer
+@onready var timer_label: Label = $"../Camera/Player UI/Label"
+@onready var explosion_particle := $ExplosionParticle
+@onready var explosion_area := $ExplosionArea
+
+@export var time_left := 60.0
+@export var explosion_radius := 2.0
+@export var explosion_strength := 3.0
 
 const RAY_LENGTH = 1000
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	timer.wait_time = time_left
+	explosion_area.get_child(0).shape.radius = explosion_radius
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -37,3 +45,13 @@ func _process(delta: float) -> void:
 			0, 2 * position.distance_to(marker.position), 0
 		)
 		
+	timer_label.text = str(int(ceil(timer.time_left)))
+
+	if timer.time_left == 0:
+		explosion_particle.reparent($"..")
+		for body in explosion_area.get_overlapping_bodies():
+			if body is PhysicsBody3D and body is not StaticBody3D and body != self:
+				var body_dist_vec: Vector3 = body.position - position
+				body.exploded = true
+				body.linear_velocity = explosion_strength * body_dist_vec.normalized() / body_dist_vec.length()
+		queue_free()

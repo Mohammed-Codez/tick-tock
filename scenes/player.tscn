@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://chreqve0kq8dd"]
+
+[ext_resource type="Script" uid="uid://dt0mhfs3dtbqm" path="res://scripts/player.gd" id="1_5ic85"]
+[ext_resource type="PackedScene" uid="uid://dmpdthq3v1tub" path="res://models/tnt.blend" id="1_jrdv8"]
+[ext_resource type="Script" uid="uid://h3vodhn8nrot" path="res://scripts/explosion_particle.gd" id="3_10ask"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_38nrj"]
+height = 0.2
+radius = 0.06
+
+[sub_resource type="Gradient" id="Gradient_5ic85"]
+offsets = PackedFloat32Array(0, 0.33333337, 0.6666667, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 3
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_10ask"]
+gradient = SubResource("Gradient_5ic85")
+
+[sub_resource type="Curve" id="Curve_5ic85"]
+_data = [Vector2(0, 1), 0.0, -0.33449918, 0, 1, Vector2(0.75114155, 0.7487438), -1.0167686, -1.0167686, 0, 0, Vector2(1, 0), -3.0087135, 0.0, 1, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_10ask"]
+curve = SubResource("Curve_5ic85")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_38nrj"]
+spread = 180.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, -3, 0)
+damping_min = 5.0
+damping_max = 5.0
+scale_min = 0.0
+scale_max = 3.0
+scale_curve = SubResource("CurveTexture_10ask")
+color_ramp = SubResource("GradientTexture1D_10ask")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ym64s"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+disable_receive_shadows = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_lqygp"]
+material = SubResource("StandardMaterial3D_ym64s")
+radius = 0.25
+height = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_38nrj"]
+radius = 2.0
+
+[node name="Player" type="RigidBody3D" unique_id=1906845269]
+script = ExtResource("1_5ic85")
+
+[node name="tnt" parent="." unique_id=238784451 instance=ExtResource("1_jrdv8")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1674042310]
+shape = SubResource("CylinderShape3D_38nrj")
+
+[node name="Timer" type="Timer" parent="." unique_id=1863206520]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[node name="ExplosionParticle" type="GPUParticles3D" parent="." unique_id=1998580017]
+emitting = false
+amount = 100
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_38nrj")
+draw_pass_1 = SubResource("SphereMesh_lqygp")
+script = ExtResource("3_10ask")
+
+[node name="ExplosionArea" type="Area3D" parent="." unique_id=512942762]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExplosionArea" unique_id=677990265]
+shape = SubResource("SphereShape3D_38nrj")
+
+[connection signal="tree_exited" from="." to="ExplosionParticle" method="_on_tnt_tree_exited"]
+[connection signal="timeout" from="Timer" to="ExplosionParticle" method="_on_timer_timeout"]
+[connection signal="finished" from="ExplosionParticle" to="." method="_on_explosion_particle_finished"]

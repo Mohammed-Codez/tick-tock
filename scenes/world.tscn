@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://smqbndmb27nb"]
 
-[ext_resource type="PackedScene" uid="uid://chreqve0kq8dd" path="res://scenes/tnt.tscn" id="1_nnsk1"]
-[ext_resource type="Script" uid="uid://xa4diyhwlj53" path="res://scenes/camera.gd" id="2_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://chreqve0kq8dd" path="res://scenes/player.tscn" id="1_nnsk1"]
+[ext_resource type="Script" uid="uid://xa4diyhwlj53" path="res://scripts/camera.gd" id="2_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://b823j5yb6h0l6" path="res://scenes/player-ui.tscn" id="3_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://cb0tbngnpbu0l" path="res://scenes/explodable.tscn" id="4_k0juu"]
 
 [sub_resource type="Environment" id="Environment_lejj5"]
 background_mode = 1
@@ -48,12 +50,14 @@ shape = SubResource("BoxShape3D_lejj5")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1808304009]
 mesh = SubResource("PlaneMesh_lejj5")
 
-[node name="TNT" parent="." unique_id=1906845269 instance=ExtResource("1_nnsk1")]
-linear_velocity = Vector3(2, 0, 0)
-
 [node name="Camera" type="Camera3D" parent="." unique_id=518114383]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0.892, 1)
 script = ExtResource("2_rwgxs")
+
+[node name="Player UI" parent="Camera" unique_id=2039163467 instance=ExtResource("3_4wyf3")]
+
+[node name="Player" parent="." unique_id=1906845269 instance=ExtResource("1_nnsk1")]
+time_left = 3.0
 
 [node name="Marker" type="MeshInstance3D" parent="." unique_id=719296191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.002206564, 0)
@@ -67,3 +71,6 @@ shape = SubResource("BoxShape3D_38nrj")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Box" unique_id=458482416]
 mesh = SubResource("BoxMesh_38nrj")
+
+[node name="Explodable" parent="." unique_id=237319925 instance=ExtResource("4_k0juu")]
+transform = Transform3D(0.9825245, 0.18613322, 0, -0.18613322, 0.9825245, 0, 0, 0, 1, -0.08830556, 0.7040638, -0.018050492)

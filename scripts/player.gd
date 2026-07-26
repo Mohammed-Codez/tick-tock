@@ -7,6 +7,9 @@ extends RigidBody3D
 @onready var explosion_particle := $ExplosionParticle
 @onready var explosion_area := $ExplosionArea
 
+@export_category("Player Stats")
+@export var score: int = 0
+
 @export_category("Throwing")
 @export var speed: float = 4
 @export var time_scale: float = 1.0

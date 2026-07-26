@@ -5,8 +5,8 @@
 [ext_resource type="Script" uid="uid://h3vodhn8nrot" path="res://scripts/explosion_particle.gd" id="3_10ask"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_38nrj"]
-height = 0.2
-radius = 0.06
+height = 0.5
+radius = 0.26
 
 [sub_resource type="Gradient" id="Gradient_5ic85"]
 offsets = PackedFloat32Array(0, 0.33333337, 0.6666667, 1)

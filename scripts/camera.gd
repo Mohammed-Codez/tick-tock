@@ -12,4 +12,4 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if player:
 		player_position = player.position
-		position += (player_position - position + Vector3(0, 6, 8)) * 0.6
+		position += (player_position - position + Vector3(0, 0.8, 1)) * 0.6

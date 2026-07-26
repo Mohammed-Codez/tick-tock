@@ -15,12 +15,12 @@ const RAY_LENGTH = 1000
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	timer.wait_time = time_left
+	timer.start(time_left)
 	explosion_area.get_child(0).shape.radius = explosion_radius
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Input.is_action_pressed("tnt-drag"):
+	if Input.is_action_pressed("player-drag"):
 		Engine.set_time_scale(0.1)
 		cam.fov = (60 - cam.fov) * 0.1 + cam.fov
 		
@@ -40,7 +40,7 @@ func _process(delta: float) -> void:
 	else:
 		cam.fov = (75 - cam.fov) * 0.1 + cam.fov
 			
-	if Input.is_action_just_released("tnt-drag"):
+	if Input.is_action_just_released("player-drag"):
 		Engine.set_time_scale(1)
 		linear_velocity = PI * (marker.position - position) + Vector3(
 			0, 2 * position.distance_to(marker.position), 0
@@ -48,11 +48,15 @@ func _process(delta: float) -> void:
 		
 	timer_label.text = str(int(ceil(timer.time_left)))
 
-	if timer.time_left == 0:
+	if (timer.time_left == 0) or Input.is_action_pressed("player-explode"):
 		explosion_particle.reparent($"..")
 		for body in explosion_area.get_overlapping_bodies():
 			if body is PhysicsBody3D and body is not StaticBody3D and body != self:
 				var body_dist_vec: Vector3 = body.position - position
 				body.exploded = true
-				body.linear_velocity = explosion_strength * body_dist_vec.normalized() / body_dist_vec.length()
+				match body.get_class():
+					"CharacterBody3D":
+						body.velocity = explosion_strength * body_dist_vec.normalized() / body_dist_vec.length()
+					_:
+						body.linear_velocity = explosion_strength * body_dist_vec.normalized() / body_dist_vec.length()
 		queue_free()

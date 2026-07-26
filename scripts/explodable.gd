@@ -1,4 +1,4 @@
-extends RigidBody3D
+extends PhysicsBody3D
 
 @export var exploded: bool = false
 

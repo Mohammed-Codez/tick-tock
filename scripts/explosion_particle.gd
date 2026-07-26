@@ -11,6 +11,5 @@ func _process(delta: float) -> void:
 	if Input.is_action_pressed("player-explode"):
 		restart()
 
-
 func _on_timer_timeout() -> void:
 	restart()

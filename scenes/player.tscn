@@ -46,7 +46,7 @@ radius = 0.25
 height = 0.5
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_38nrj"]
-radius = 5.0
+radius = 10.0
 
 [node name="Player" type="RigidBody3D" unique_id=1906845269]
 script = ExtResource("1_qhqgy")
@@ -75,5 +75,7 @@ script = ExtResource("3_10ask")
 shape = SubResource("SphereShape3D_38nrj")
 
 [connection signal="tree_exited" from="." to="ExplosionParticle" method="_on_tnt_tree_exited"]
+[connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
+[connection signal="tree_exiting" from="." to="ExplosionParticle" method="_on_player_tree_exiting"]
 [connection signal="timeout" from="Timer" to="ExplosionParticle" method="_on_timer_timeout"]
 [connection signal="finished" from="ExplosionParticle" to="." method="_on_explosion_particle_finished"]

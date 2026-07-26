@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dxkns5lvpw428"]
+
+[ext_resource type="PackedScene" uid="uid://dmpdthq3v1tub" path="res://models/tnt.blend" id="1_p6dhs"]
+[ext_resource type="PackedScene" uid="uid://ddckgq7yryvhi" path="res://levels/level-1-col.blend" id="2_pyl7j"]
+[ext_resource type="PackedScene" uid="uid://cqr1v35g4wcwu" path="res://scenes/title-ui.tscn" id="3_4rr2b"]
+[ext_resource type="PackedScene" uid="uid://cx3eichrwdd4d" path="res://models/crate.blend" id="3_b3w7a"]
+[ext_resource type="PackedScene" uid="uid://dfdt1rxcbsdmg" path="res://models/title.blend" id="4_pyl7j"]
+
+[sub_resource type="Environment" id="Environment_4rr2b"]
+background_mode = 1
+background_color = Color(0.5513383, 0.84148496, 0.99999994, 1)
+ssao_enabled = true
+
+[node name="Title" type="Node3D" unique_id=411719527]
+
+[node name="tnt" parent="." unique_id=123259458 instance=ExtResource("1_p6dhs")]
+transform = Transform3D(-0.4468603, 0.5580982, -0.6991725, -0.32702753, 0.62554586, 0.7083398, 0.83268774, 0.5451775, -0.09701817, 2.99, 4.262, 0.27)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=941123669]
+light_angular_distance = 40.0
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=569201265]
+environment = SubResource("Environment_4rr2b")
+
+[node name="level-1-col" parent="." unique_id=1880863548 instance=ExtResource("2_pyl7j")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -30, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=719658882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 8)
+
+[node name="Control" parent="Camera3D" unique_id=1628551344 instance=ExtResource("3_4rr2b")]
+
+[node name="crate" parent="." unique_id=1782375090 instance=ExtResource("3_b3w7a")]
+transform = Transform3D(0.6431661, -0.20334409, -0.7382334, 0.69764256, 0.5530276, 0.45547277, 0.31564578, -0.8079675, 0.4975502, -3.945, 8.78, -5.956)
+
+[node name="title" parent="." unique_id=861242386 instance=ExtResource("4_pyl7j")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 7, -4)

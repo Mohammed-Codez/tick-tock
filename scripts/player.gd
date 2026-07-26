@@ -1,14 +1,28 @@
 extends RigidBody3D
 
-@onready var camera = $"../Camera"
-@onready var marker := $"../Marker"
+@onready var camera: Camera3D = $"../Camera"
 @onready var timer: Timer = $Timer
 @onready var timer_label: Label = $"../Camera/Player UI/Label"
 @onready var explosion_particle := $ExplosionParticle
 @onready var explosion_area := $ExplosionArea
 
+@export var spawn_position: Vector3
+
 @export_category("Player Stats")
 @export var score: int = 0
+@export var won: bool = false
+
+enum Level {
+	BFD,
+	PAPARAZZI
+}
+
+@onready var levels = [
+	"babys-first-dynamite",
+	"paparazzi"
+]
+
+@export var level: Level
 
 @export_category("Throwing")
 @export var speed: float = 4
@@ -63,15 +77,14 @@ func _process(delta: float) -> void:
 		
 		mouse_drag_position = mouse_drag_position - mouse_drag_origin + position
 		mouse_drag_position.y = position.y
-		
-		marker.position = position - (mouse_drag_position - position)
-		print(mouse_drag_position)
 	else:
 		camera.fov = (75 - camera.fov) * 0.1 + camera.fov
 			
 	if Input.is_action_just_released("player-drag"):
 		Engine.set_time_scale(1)
-		linear_velocity = speed * -(mouse_drag_position - position)
+		linear_velocity = speed * -(mouse_drag_position - position + Vector3(
+			0, (mouse_drag_position - position).length() / 10, 0
+		))
 		angular_velocity = Vector3(
 			randf_range(-PI, PI),
 			randf_range(-PI, PI),
@@ -81,7 +94,6 @@ func _process(delta: float) -> void:
 	timer_label.text = str(int(ceil(timer.time_left)))
 
 	if (timer.time_left == 0) or Input.is_action_pressed("player-explode"):
-		explosion_particle.reparent($"..")
 		for body in explosion_area.get_overlapping_bodies():
 			if body is PhysicsBody3D and body is not StaticBody3D and body is not PhysicalBone3D and body != self:
 				var body_dist_vec: Vector3 = body.position - position
@@ -92,4 +104,14 @@ func _process(delta: float) -> void:
 						pass
 					_:
 						body.linear_velocity = explosion_strength * body_dist_vec.normalized() / body_dist_vec.length()
-		queue_free()
+		
+		linear_velocity = Vector3()
+		angular_velocity = Vector3()
+		rotation = Vector3()
+		position = spawn_position + Vector3(0, 1, 0)
+		
+	if position.y <= -5:
+		linear_velocity = Vector3()
+		angular_velocity = Vector3()
+		rotation = Vector3()
+		position = spawn_position + Vector3(0, 1, 0)

@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://rnk8d8ki8juq"]
+
+[ext_resource type="FontFile" uid="uid://bph3hex0gnc6y" path="res://assets/Fredoka-VariableFont_wdth,wght.ttf" id="1_i7skg"]
+[ext_resource type="Script" uid="uid://cwiji57r580c2" path="res://scripts/title-play.gd" id="2_ni2cm"]
+
+[sub_resource type="FontVariation" id="FontVariation_dj1ar"]
+base_font = ExtResource("1_i7skg")
+variation_opentype = {
+2003072104: 100,
+2003265652: 700
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_38nrj"]
+font = SubResource("FontVariation_dj1ar")
+font_size = 128
+
+[node name="WinUI" type="Control" unique_id=1515522053]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="." unique_id=689621087]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -124.0
+offset_right = 38.0
+offset_bottom = -101.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "YOU WIN!"
+label_settings = SubResource("LabelSettings_38nrj")
+
+[node name="Button" type="Button" parent="." unique_id=1853458959]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -148.0
+offset_right = 64.0
+offset_bottom = -84.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "NEXT"
+script = ExtResource("2_ni2cm")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

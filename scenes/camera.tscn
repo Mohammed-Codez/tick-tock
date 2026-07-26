@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cxhr54687dhrx"]
+
+[ext_resource type="Script" uid="uid://xa4diyhwlj53" path="res://scripts/camera.gd" id="1_kod1s"]
+[ext_resource type="PackedScene" uid="uid://b823j5yb6h0l6" path="res://scenes/player-ui.tscn" id="2_tmlye"]
+
+[node name="Camera" type="Camera3D" unique_id=1670949962]
+script = ExtResource("1_kod1s")
+
+[node name="Player UI" parent="." unique_id=2039163467 instance=ExtResource("2_tmlye")]

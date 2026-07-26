@@ -6,3 +6,5 @@
 script = ExtResource("1_afgok")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1808764798]
+
+[connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]

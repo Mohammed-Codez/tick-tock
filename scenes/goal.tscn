@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dnfykjqyfv0d0"]
+
+[ext_resource type="PackedScene" uid="uid://bhangdro47on0" path="res://models/flag.blend" id="1_jbojv"]
+[ext_resource type="Script" uid="uid://cxvqytnv3c0gc" path="res://scripts/goal.gd" id="1_sx1j4"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_38nrj"]
+radius = 0.05
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_lejj5"]
+radius = 0.25
+
+[node name="Goal" type="StaticBody3D" unique_id=2121492866]
+script = ExtResource("1_sx1j4")
+
+[node name="flag" parent="." unique_id=1986834698 instance=ExtResource("1_jbojv")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=624853339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_38nrj")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1892296878]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=608709019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_lejj5")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

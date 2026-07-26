@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://b823j5yb6h0l6"]
 
 [ext_resource type="FontFile" uid="uid://c5n5mhxsbkawh" path="res://assets/DMMono-Regular.ttf" id="1_7rq12"]
+[ext_resource type="Shader" uid="uid://b2q65pvigyxjt" path="res://shader/circle.gdshader" id="1_tkxq3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j77dx"]
+shader = ExtResource("1_tkxq3")
 
 [sub_resource type="LabelSettings" id="LabelSettings_5ic85"]
 font = ExtResource("1_7rq12")
@@ -16,15 +20,29 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=406947057]
+material = SubResource("ShaderMaterial_j77dx")
 layout_mode = 0
-offset_right = 100.0
-offset_bottom = 100.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 140.0
+offset_bottom = 140.0
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1239438640]
+material = SubResource("ShaderMaterial_j77dx")
+layout_mode = 0
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 130.0
+offset_bottom = 130.0
 color = Color(0.13501206, 0.13501206, 0.13501206, 1)
 
 [node name="Label" type="Label" parent="." unique_id=1157018216]
 layout_mode = 0
-offset_right = 100.0
-offset_bottom = 100.0
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 130.0
+offset_bottom = 130.0
 label_settings = SubResource("LabelSettings_5ic85")
 horizontal_alignment = 1
 vertical_alignment = 1

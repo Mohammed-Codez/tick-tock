@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dt8us3u5bfyt3"]
+
+[ext_resource type="PackedScene" uid="uid://cb0tbngnpbu0l" path="res://scenes/explodable.tscn" id="1_dwt0d"]
+[ext_resource type="PackedScene" uid="uid://cx3eichrwdd4d" path="res://models/crate.blend" id="2_kn6iu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dwmpn"]
+
+[node name="Explodable" unique_id=237319925 instance=ExtResource("1_dwt0d")]
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1808764798]
+shape = SubResource("BoxShape3D_dwmpn")
+
+[node name="crate" parent="." index="1" unique_id=2137541196 instance=ExtResource("2_kn6iu")]

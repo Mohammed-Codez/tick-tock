@@ -64,6 +64,30 @@ bind/10/name = &"Bone.006.R"
 bind/10/bone = -1
 bind/10/pose = Transform3D(0.99309176, -0.08275766, -0.083044276, -0.083046414, -0.99654526, 7.86958e-08, -0.0827584, 0.0068965345, -0.99654585, 0.06951643, 0.11460258, -0.005793088)
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nh2m4"]
+radius = 0.08
+height = 0.2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_abqhh"]
+radius = 0.08
+height = 0.18
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rv78h"]
+radius = 0.04
+height = 0.18
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7n8xq"]
+radius = 0.04
+height = 0.18
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4wlns"]
+radius = 0.04
+height = 0.18
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tl2vt"]
+radius = 0.04
+height = 0.18
+
 [sub_resource type="Animation" id="Animation_08dxy"]
 resource_name = "kick"
 length = 0.5833333
@@ -321,6 +345,89 @@ skeleton = NodePath("..")
 metadata/extras = {
 "rigify_owner_rig": {}
 }
+
+[node name="PhysicalBoneSimulator3D" type="PhysicalBoneSimulator3D" parent="person/Armature/Skeleton3D" unique_id=1221010500]
+active = false
+
+[node name="Physical Bone Bone" type="PhysicalBone3D" parent="person/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1693183205]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.4, 0)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.099999994)
+body_offset = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.099999994, 0)
+bone_name = "Bone"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="person/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Bone" unique_id=2117030640]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_nh2m4")
+
+[node name="Physical Bone Bone_001" type="PhysicalBone3D" parent="person/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=842497845]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.575, 0)
+joint_type = 1
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.07499999)
+body_offset = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.07499999, 0)
+bone_name = "Bone.001"
+joint_constraints/bias = 0.3
+joint_constraints/damping = 1.0
+joint_constraints/impulse_clamp = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="person/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Bone_001" unique_id=1186011909]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_abqhh")
+
+[node name="Physical Bone Bone_003_L" type="PhysicalBone3D" parent="person/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1012266127]
+transform = Transform3D(-1.18310254e-07, 1, 2.9225723e-07, -0.2588192, -3.1291972e-07, 0.9659259, 0.9659259, 3.863716e-08, 0.2588192, 0.10047134, 0.5220441, -0.015529227)
+joint_type = 1
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7108287e-09, -0.00047135504, 0.0600003)
+body_offset = Transform3D(1, 1.6403688e-07, 2.9802322e-08, 0, 2.3220696e-09, -1, 8.9903196e-10, 0.9999999, 2.4036257e-08, 0, 0.0600003, 0.00047135353)
+bone_name = "Bone.003.L"
+joint_constraints/bias = 0.3
+joint_constraints/damping = 1.0
+joint_constraints/impulse_clamp = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="person/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Bone_003_L" unique_id=1028286569]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.02, 0)
+shape = SubResource("CapsuleShape3D_rv78h")
+
+[node name="Physical Bone Bone_003_R" type="PhysicalBone3D" parent="person/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=645963699]
+transform = Transform3D(-1.1741121e-07, -1, -2.90417e-07, 0.2588192, -3.109095e-07, 0.9659259, -0.9659259, 3.8245034e-08, 0.2588192, -0.10047134, 0.5220441, -0.015877469)
+joint_type = 1
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0003363771, -0.00047135493, 0.060090423)
+body_offset = Transform3D(1, -1.6313783e-07, -2.9802322e-08, 0, 4.81851e-10, -1, -1.798071e-09, 0.9999999, 2.2196115e-08, 0.0003363788, 0.060090423, 0.00047135353)
+bone_name = "Bone.003.R"
+joint_constraints/bias = 0.3
+joint_constraints/damping = 1.0
+joint_constraints/impulse_clamp = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="person/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Bone_003_R" unique_id=407733215]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.02, 0)
+shape = SubResource("CapsuleShape3D_7n8xq")
+
+[node name="Physical Bone Bone_005_L" type="PhysicalBone3D" parent="person/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=2079160247]
+transform = Transform3D(0.9931034, 0.08275874, -0.08304606, 0.082759194, 0.0068965782, 0.99654573, 0.083045594, -0.9965458, -3.10815e-08, 0.0550001, 0.1800315, -3.5143163e-08)
+joint_type = 1
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6688426e-06, -2.5956913e-07, 0.06017661)
+body_offset = Transform3D(0.9999881, 9.685755e-08, -9.8835784e-08, -1.10791945e-07, 2.8343194e-09, -0.9999996, -9.685755e-08, 1.0000001, 3.250003e-09, 2.6747584e-06, 0.06017658, 2.5937334e-07)
+bone_name = "Bone.005.L"
+joint_constraints/bias = 0.3
+joint_constraints/damping = 1.0
+joint_constraints/impulse_clamp = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="person/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Bone_005_L" unique_id=793623477]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_4wlns")
+
+[node name="Physical Bone Bone_005_R" type="PhysicalBone3D" parent="person/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1218923643]
+transform = Transform3D(0.9931034, -0.08275853, 0.0830464, -0.08275952, 0.0068967803, 0.99654573, -0.08304541, -0.9965458, 1.5931478e-07, -0.055000022, 0.1800001, 2.7746383e-10)
+joint_type = 1
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5706488e-08, 1.2032939e-08, 0.060207896)
+body_offset = Transform3D(0.99998814, 8.940697e-08, 4.2695694e-07, 4.4483062e-07, -2.1597484e-07, -0.99999964, -9.685755e-08, 1.0000001, -2.15325e-07, 0, 0.060207874, 9.313226e-10)
+bone_name = "Bone.005.R"
+joint_constraints/bias = 0.3
+joint_constraints/damping = 1.0
+joint_constraints/impulse_clamp = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="person/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Bone_005_R" unique_id=1169892430]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_tl2vt")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="person" unique_id=961188974]
 libraries/ = SubResource("AnimationLibrary_3evf3")

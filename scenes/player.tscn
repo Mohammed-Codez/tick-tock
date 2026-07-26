@@ -31,7 +31,7 @@ gravity = Vector3(0, -3, 0)
 damping_min = 5.0
 damping_max = 5.0
 scale_min = 0.0
-scale_max = 3.0
+scale_max = 5.0
 scale_curve = SubResource("CurveTexture_10ask")
 color_ramp = SubResource("GradientTexture1D_10ask")
 
@@ -46,7 +46,7 @@ radius = 0.25
 height = 0.5
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_38nrj"]
-radius = 2.0
+radius = 5.0
 
 [node name="Player" type="RigidBody3D" unique_id=1906845269]
 script = ExtResource("1_qhqgy")
